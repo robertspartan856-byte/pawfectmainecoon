@@ -506,7 +506,8 @@ img {
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea,
+.contact-form select {
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.14);
   color: var(--text);

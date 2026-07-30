@@ -63,14 +63,147 @@
 <main>
   <section class="section">
     <div class="container">
-      <h2>Adoption Application Form</h2>
-      <p class="section-intro">Please complete our official application form. This helps us match you with the perfect Maine Coon kitten.</p>
-      <div class="card">
-        <iframe src="https://forms.gle/n75bDG5ytefocoGR9" width="100%" height="1350" frameborder="0" style="border-radius:10px;background:#fff;"></iframe>
-        <p style="text-align:center;margin-top:20px;">
-          If the form does not load, click here →
-          <a href="https://forms.gle/n75bDG5ytefocoGR9" target="_blank">Open Application Form</a>
-        </p>
+      <div class="card hero-card">
+        <p class="eyebrow">Kitten Adoption Application</p>
+        <h2 class="section-title">Find Your Perfect Maine Coon Companion</h2>
+        <p>Thank you for your interest in adopting a Maine Coon kitten from Pawfect Maine Coon. We are honored that you're considering one of our kittens as a new member of your family.</p>
+        <div class="trust-badges">
+          <span>✓ Health Tested</span>
+          <span>✓ Home Raised</span>
+          <span>✓ Lifetime Support</span>
+        </div>
+      </div>
+
+      <div class="card card-soft">
+        <h3 class="section-title">Application Form</h3>
+        <p class="section-intro">Please complete the form below so we can learn more about you, your home, and the type of kitten you are hoping to welcome.</p>
+        <form class="contact-form application-form" id="applicationForm">
+          <div class="form-grid">
+            <label>
+              Full Name
+              <input type="text" name="name" required>
+            </label>
+            <label>
+              Email Address
+              <input type="email" name="email" required>
+            </label>
+            <label>
+              Phone Number
+              <input type="tel" name="phone">
+            </label>
+            <label>
+              Country
+              <input type="text" name="country">
+            </label>
+            <label>
+              State / Province
+              <input type="text" name="state">
+            </label>
+            <label>
+              City
+              <input type="text" name="city">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Do you own or rent?
+              <input type="text" name="housing">
+            </label>
+            <label>
+              Type of home
+              <input type="text" name="home_type" placeholder="House, apartment, condo">
+            </label>
+            <label>
+              Do you have children?
+              <input type="text" name="children">
+            </label>
+            <label>
+              Do you have other pets?
+              <input type="text" name="pets">
+            </label>
+          </div>
+
+          <label>
+            Why do you want a Maine Coon?
+            <textarea name="reason" rows="4"></textarea>
+          </label>
+
+          <label>
+            Have you owned cats before?
+            <textarea name="experience" rows="3"></textarea>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Gender preference
+              <input type="text" name="gender_preference">
+            </label>
+            <label>
+              Color or pattern preference
+              <input type="text" name="color_preference">
+            </label>
+            <label>
+              Preferred timeline
+              <input type="text" name="timeline">
+            </label>
+            <label>
+              Companion or show quality
+              <input type="text" name="quality_preference">
+            </label>
+          </div>
+
+          <label>
+            Is there anything else you'd like us to know?
+            <textarea name="notes" rows="4"></textarea>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="agreement" required>
+            <span>I understand this application does not guarantee adoption and I agree to provide a safe, loving indoor home.</span>
+          </label>
+
+          <button type="submit" class="btn btn-gold">Submit Application</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="card card-soft">
+        <h3 class="section-title">What Happens After You Apply?</h3>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h4>1. Review</h4>
+            <p>Our team reviews your application carefully.</p>
+          </article>
+          <article class="feature-card">
+            <h4>2. Follow-Up</h4>
+            <p>If more information is needed, we will contact you.</p>
+          </article>
+          <article class="feature-card">
+            <h4>3. Match</h4>
+            <p>Once approved, we will discuss available or upcoming kittens.</p>
+          </article>
+          <article class="feature-card">
+            <h4>4. Reserve</h4>
+            <p>When you select your kitten, we will share reservation details and next steps.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="card card-soft">
+        <h3 class="section-title">Frequently Asked Questions</h3>
+        <div class="faq-item">
+          <h4>Does submitting an application guarantee adoption?</h4>
+          <p>No. Applications are reviewed carefully and approval is based on the best fit for the kitten and your household.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How long does review take?</h4>
+          <p>We aim to review applications promptly. Most applicants receive a response within a few business days.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I apply if I’m interested in a future litter?</h4>
+          <p>Yes. We welcome applications for current and upcoming litters.</p>
+        </div>
       </div>
     </div>
   </section>
