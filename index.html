@@ -61,6 +61,7 @@
   <nav class="menu-list" aria-label="Site navigation">
     <a href="index.html">Home</a>
     <a href="available-kittens.html">Available</a>
+    <a href="#kitten-essentials">Kitten Essentials</a>
     <a href="kings.html">Kings</a>
     <a href="queens.html">Queens</a>
     <a href="about.html">About</a>
@@ -105,6 +106,51 @@
       </div>
     </div>
   </section>
+
+  <section class="section reveal" id="kitten-essentials">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">Kitten Essentials</h2>
+          <p class="section-subtitle">Everything new families need for a calm, well-prepared first week home.</p>
+        </div>
+        <a href="available-kittens.html" class="btn btn-outline">Meet Our Kittens</a>
+      </div>
+
+      <div class="shop-categories" role="tablist" aria-label="Shop categories">
+        <button class="category-pill is-active" type="button" data-category="all">All Essentials</button>
+        <button class="category-pill" type="button" data-category="home">Home Comfort</button>
+        <button class="category-pill" type="button" data-category="feeding">Feeding</button>
+        <button class="category-pill" type="button" data-category="play">Play & Enrichment</button>
+      </div>
+
+      <div class="shop-layout">
+        <div class="product-grid" id="productGrid"></div>
+
+        <aside class="cart-summary" aria-label="Starter cart summary">
+          <h3>Starter Cart</h3>
+          <p class="muted">A simple checklist for families preparing to bring home a kitten.</p>
+          <div class="cart-list" id="cartList">
+            <div class="cart-empty">Your starter cart is empty.</div>
+          </div>
+          <div class="cart-footer">
+            <div class="cart-total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+            <button class="btn btn-gold" type="button" id="checkoutBtn">Reserve a Kitten</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="details-modal" id="productModal" aria-hidden="true">
+    <div class="details-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="details-modal-header">
+        <h3 id="modalTitle">Product details</h3>
+        <button class="menu-close" id="modalClose" type="button" aria-label="Close product details">×</button>
+      </div>
+      <div class="details-grid" id="modalContent"></div>
+    </div>
+  </div>
 
   <section class="section reveal">
     <div class="container">

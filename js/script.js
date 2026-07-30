@@ -113,6 +113,219 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  const products = [
+    {
+      id: 1,
+      name: "Luxury Litter Box",
+      category: "home",
+      price: 64,
+      rating: "4.9",
+      emoji: "🧺",
+      description: "A sleek, easy-clean starter litter setup for a calm first week home.",
+      features: ["Low-odor design", "Easy-to-scoop tray", "Fits small apartments and nurseries"]
+    },
+    {
+      id: 2,
+      name: "Whisker Wellness Kit",
+      category: "feeding",
+      price: 48,
+      rating: "4.8",
+      emoji: "🥣",
+      description: "A starter feeding set with bowls, grooming essentials, and gentle care notes.",
+      features: ["Stainless bowls", "Soft grooming brush", "Care checklist included"]
+    },
+    {
+      id: 3,
+      name: "Cloud Cat Bed",
+      category: "home",
+      price: 72,
+      rating: "4.9",
+      emoji: "🛏️",
+      description: "A plush, supportive bed designed for cozy naps and safe settling in.",
+      features: ["Machine-washable", "Supportive cushion", "Warm neutral finish"]
+    },
+    {
+      id: 4,
+      name: "Play Tunnel Set",
+      category: "play",
+      price: 36,
+      rating: "4.7",
+      emoji: "🪁",
+      description: "Encourages gentle exercise, confidence building, and happy exploration.",
+      features: ["Soft tunnel", "Interactive teaser", "Great for shy kittens"]
+    }
+  ];
+
+  const productGrid = document.getElementById("productGrid");
+  const cartList = document.getElementById("cartList");
+  const cartTotal = document.getElementById("cartTotal");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+  const categoryButtons = Array.from(document.querySelectorAll(".category-pill"));
+  const productModal = document.getElementById("productModal");
+  const modalContent = document.getElementById("modalContent");
+  const modalClose = document.getElementById("modalClose");
+  const modalTitle = document.getElementById("modalTitle");
+
+  let activeCategory = "all";
+  let cart = [];
+
+  const renderProducts = () => {
+    if (!productGrid) return;
+    const visibleProducts = activeCategory === "all"
+      ? products
+      : products.filter((product) => product.category === activeCategory);
+
+    productGrid.innerHTML = visibleProducts.map((product) => `
+      <article class="product-card">
+        <div class="product-image">${product.emoji}</div>
+        <div class="product-meta">
+          <h3>${product.name}</h3>
+          <span class="price">$${product.price}</span>
+        </div>
+        <div class="product-rating">★ ${product.rating}</div>
+        <p>${product.description}</p>
+        <div class="product-actions">
+          <button class="btn btn-outline" type="button" data-action="details" data-product-id="${product.id}">View Details</button>
+          <button class="btn btn-gold" type="button" data-action="add" data-product-id="${product.id}">Add to Cart</button>
+        </div>
+      </article>
+    `).join("");
+  };
+
+  const renderCart = () => {
+    if (!cartList) return;
+
+    if (!cart.length) {
+      cartList.innerHTML = '<div class="cart-empty">Your starter cart is empty.</div>';
+      if (cartTotal) cartTotal.textContent = "$0.00";
+      return;
+    }
+
+    cartList.innerHTML = cart.map((item) => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong>
+          <small>$${item.price} each</small>
+        </div>
+        <div class="quantity-controls">
+          <button type="button" data-action="decrease" data-product-id="${item.id}">−</button>
+          <span>${item.quantity}</span>
+          <button type="button" data-action="increase" data-product-id="${item.id}">+</button>
+        </div>
+      </div>
+    `).join("");
+
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    if (cartTotal) cartTotal.textContent = `$${subtotal.toFixed(2)}`;
+  };
+
+  const openModal = (productId) => {
+    const product = products.find((item) => item.id === Number(productId));
+    if (!product || !productModal || !modalContent || !modalTitle) return;
+
+    modalTitle.textContent = product.name;
+    modalContent.innerHTML = `
+      <div class="details-panel">
+        <div class="product-image">${product.emoji}</div>
+        <h4>${product.name}</h4>
+        <p>${product.description}</p>
+        <p class="price">$${product.price}</p>
+      </div>
+      <div class="details-panel">
+        <h4>Included with this starter item</h4>
+        <ul>
+          ${product.features.map((feature) => `<li>${feature}</li>`).join("")}
+        </ul>
+        <div class="product-actions">
+          <button class="btn btn-gold" type="button" data-action="add" data-product-id="${product.id}">Add to Cart</button>
+        </div>
+      </div>
+    `;
+    productModal.setAttribute("aria-hidden", "false");
+  };
+
+  const closeModal = () => {
+    if (!productModal) return;
+    productModal.setAttribute("aria-hidden", "true");
+  };
+
+  const addToCart = (productId) => {
+    const product = products.find((item) => item.id === Number(productId));
+    if (!product) return;
+    const existing = cart.find((item) => item.id === product.id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+    renderCart();
+  };
+
+  const adjustCart = (productId, change) => {
+    const existing = cart.find((item) => item.id === Number(productId));
+    if (!existing) return;
+    existing.quantity += change;
+    if (existing.quantity <= 0) {
+      cart = cart.filter((item) => item.id !== Number(productId));
+    }
+    renderCart();
+  };
+
+  if (productGrid) {
+    renderProducts();
+    productGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const action = button.getAttribute("data-action");
+      const productId = button.getAttribute("data-product-id");
+      if (action === "add") addToCart(productId);
+      if (action === "details") openModal(productId);
+    });
+  }
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.getAttribute("data-category") || "all";
+      categoryButtons.forEach((item) => item.classList.toggle("is-active", item === button));
+      renderProducts();
+    });
+  });
+
+  if (cartList) {
+    cartList.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const action = button.getAttribute("data-action");
+      const productId = button.getAttribute("data-product-id");
+      if (action === "increase") adjustCart(productId, 1);
+      if (action === "decrease") adjustCart(productId, -1);
+    });
+  }
+
+  if (modalClose) {
+    modalClose.addEventListener("click", closeModal);
+  }
+
+  if (productModal) {
+    productModal.addEventListener("click", (event) => {
+      if (event.target === productModal) closeModal();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+  });
+
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Add a starter item to your cart before reserving a kitten.");
+        return;
+      }
+      window.location.href = "application.html";
+    });
+  }
+
   const revealItems = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

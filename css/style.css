@@ -1189,6 +1189,8 @@ img {
   .contact-grid { grid-template-columns: 1fr; }
   .site-nav { display: none; }
   .menu-btn { display: inline-flex; flex-direction: column; }
+  .shop-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
 }
 
 @media (max-width: 700px) {
@@ -1216,6 +1218,7 @@ img {
   .trust-badges { gap: 0.45rem; }
   .trust-badges span { font-size: 0.82rem; }
   .footer-inner { flex-direction: column; }
+  .details-grid { grid-template-columns: 1fr; }
 }
 
 .cards {
