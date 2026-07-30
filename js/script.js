@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!menuOverlay) return;
     menuOverlay.classList.add("open");
     menuOverlay.setAttribute("aria-hidden", "false");
+    if (menuOpen) menuOpen.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
   };
 
@@ -16,11 +17,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!menuOverlay) return;
     menuOverlay.classList.remove("open");
     menuOverlay.setAttribute("aria-hidden", "true");
+    if (menuOpen) menuOpen.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   };
 
-  if (menuOpen) menuOpen.addEventListener("click", openMenu);
-  if (menuClose) menuClose.addEventListener("click", closeMenu);
+  if (menuOpen) {
+    menuOpen.setAttribute("type", "button");
+    menuOpen.setAttribute("aria-expanded", "false");
+    menuOpen.addEventListener("click", (event) => {
+      event.preventDefault();
+      openMenu();
+    });
+  }
+
+  if (menuClose) {
+    menuClose.setAttribute("type", "button");
+    menuClose.addEventListener("click", (event) => {
+      event.preventDefault();
+      closeMenu();
+    });
+  }
 
   if (menuOverlay) {
     menuOverlay.addEventListener("click", (e) => {
@@ -40,7 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
   }
 
-  const menuOverlay = document.getElementById("menuOverlay");
   const headerInner = document.querySelector(".site-header .header-inner");
   if (menuOverlay && headerInner && !headerInner.querySelector(".site-nav")) {
     const links = [
@@ -108,7 +123,206 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.16 });
 
-  revealItems.forEach((item) => revealObserver.observe(item));
+  revealItems.forEach((item) => {
+    revealObserver.observe(item);
+  });
+
+  const testimonialCards = Array.from(document.querySelectorAll(".testimonial-card"));
+  const testimonialDots = Array.from(document.querySelectorAll(".testimonial-dot"));
+  const prevTestimonial = document.querySelector(".testimonial-prev");
+  const nextTestimonial = document.querySelector(".testimonial-next");
+
+  if (testimonialCards.length) {
+    let activeIndex = 0;
+    let testimonialTimer;
+
+    const showTestimonial = (index) => {
+      activeIndex = (index + testimonialCards.length) % testimonialCards.length;
+      testimonialCards.forEach((card, cardIndex) => {
+        card.classList.toggle("is-active", cardIndex === activeIndex);
+      });
+      testimonialDots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("is-active", dotIndex === activeIndex);
+      });
+    };
+
+    const startAutoRotate = () => {
+      clearInterval(testimonialTimer);
+      testimonialTimer = window.setInterval(() => {
+        showTestimonial(activeIndex + 1);
+      }, 6000);
+    };
+
+    if (prevTestimonial) {
+      prevTestimonial.addEventListener("click", () => {
+        showTestimonial(activeIndex - 1);
+        startAutoRotate();
+      });
+    }
+
+    if (nextTestimonial) {
+      nextTestimonial.addEventListener("click", () => {
+        showTestimonial(activeIndex + 1);
+        startAutoRotate();
+      });
+    }
+
+    testimonialDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const index = Number(dot.getAttribute("data-index") || 0);
+        showTestimonial(index);
+        startAutoRotate();
+      });
+    });
+
+    showTestimonial(0);
+    startAutoRotate();
+  }
+
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const button = item.querySelector(".faq-question");
+    if (!button) return;
+
+    button.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      document.querySelectorAll(".faq-item.is-open").forEach((openItem) => {
+        openItem.classList.remove("is-open");
+        const openButton = openItem.querySelector(".faq-question");
+        if (openButton) openButton.setAttribute("aria-expanded", "false");
+      });
+
+      if (willOpen) {
+        item.classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  const applicationForm = document.getElementById("applicationForm");
+  const reserveForm = document.getElementById("reserveForm");
+  const applicationStatus = document.getElementById("applicationStatus");
+  const reserveStatus = document.getElementById("reserveStatus");
+  const applicationCount = document.getElementById("applicationCount");
+  const reservationCount = document.getElementById("reservationCount");
+  const dashboardList = document.getElementById("dashboardList");
+  const kittenSearch = document.getElementById("kittenSearch");
+  const kittenGender = document.getElementById("kittenGender");
+  const kittenColor = document.getElementById("kittenColor");
+  const kittenAvailability = document.getElementById("kittenAvailability");
+  const resetFilters = document.getElementById("resetFilters");
+  const kittenSearchResults = document.getElementById("kittenSearchResults");
+
+  const readStoredEntries = (key) => {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch (error) {
+      return [];
+    }
+  };
+
+  const saveEntry = (key, payload) => {
+    const entries = readStoredEntries(key);
+    entries.unshift({ ...payload, createdAt: new Date().toLocaleString() });
+    localStorage.setItem(key, JSON.stringify(entries.slice(0, 10)));
+    return entries;
+  };
+
+  const setStatus = (element, message, isError = false) => {
+    if (!element) return;
+    element.textContent = message;
+    element.style.color = isError ? "#ff9a9a" : "var(--accent)";
+  };
+
+  const refreshDashboard = () => {
+    const applications = readStoredEntries("pawfect_applications");
+    const reservations = readStoredEntries("pawfect_reservations");
+
+    if (applicationCount) applicationCount.textContent = applications.length;
+    if (reservationCount) reservationCount.textContent = reservations.length;
+
+    if (dashboardList) {
+      const entries = [...applications.map((item) => ({ label: `Application · ${item.name || "Guest"}`, detail: item.email || "" })), ...reservations.map((item) => ({ label: `Reservation · ${item.kitten || "Kitten"}`, detail: item.email || "" }))].slice(0, 6);
+      dashboardList.innerHTML = entries.length
+        ? entries.map((entry) => `<li><strong>${entry.label}</strong><div>${entry.detail}</div></li>`).join("")
+        : "<li>No activity yet.</li>";
+    }
+  };
+
+  if (applicationForm) {
+    applicationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(applicationForm);
+      const payload = Object.fromEntries(formData.entries());
+      saveEntry("pawfect_applications", payload);
+      applicationForm.reset();
+      setStatus(applicationStatus, "Application received. We’ll contact you shortly.");
+      refreshDashboard();
+    });
+  }
+
+  if (reserveForm) {
+    reserveForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(reserveForm);
+      const payload = Object.fromEntries(formData.entries());
+      saveEntry("pawfect_reservations", payload);
+      reserveForm.reset();
+      setStatus(reserveStatus, "Reservation request saved. We’ll confirm availability soon.");
+      refreshDashboard();
+    });
+  }
+
+  const kittenInventory = [
+    { name: "Luna", gender: "Female", color: "Silver", availability: "Available", personality: "Gentle and curious" },
+    { name: "Milo", gender: "Male", color: "Black", availability: "Reserved", personality: "Playful and sociable" },
+    { name: "Nova", gender: "Female", color: "Blue", availability: "Coming Soon", personality: "Calm and affectionate" },
+    { name: "Oreo", gender: "Male", color: "Black", availability: "Available", personality: "Sweet and adventurous" }
+  ];
+
+  const renderInventory = () => {
+    if (!kittenSearchResults) return;
+
+    const query = (kittenSearch?.value || "").toLowerCase();
+    const gender = kittenGender?.value || "All";
+    const color = kittenColor?.value || "All";
+    const availability = kittenAvailability?.value || "All";
+
+    const filtered = kittenInventory.filter((kitten) => {
+      const matchesQuery = `${kitten.name} ${kitten.personality}`.toLowerCase().includes(query);
+      const matchesGender = gender === "All" || kitten.gender === gender;
+      const matchesColor = color === "All" || kitten.color === color;
+      const matchesAvailability = availability === "All" || kitten.availability === availability;
+      return matchesQuery && matchesGender && matchesColor && matchesAvailability;
+    });
+
+    kittenSearchResults.innerHTML = filtered.length
+      ? filtered.map((kitten) => `
+        <article class="search-result-card">
+          <strong>${kitten.name}</strong>
+          <div>${kitten.personality}</div>
+          <span>${kitten.gender} · ${kitten.color} · ${kitten.availability}</span>
+        </article>
+      `).join("")
+      : '<div class="search-result-card">No kittens match these filters yet.</div>';
+  };
+
+  [kittenSearch, kittenGender, kittenColor, kittenAvailability].forEach((control) => {
+    if (control) control.addEventListener("input", renderInventory);
+    if (control) control.addEventListener("change", renderInventory);
+  });
+
+  if (resetFilters) {
+    resetFilters.addEventListener("click", () => {
+      if (kittenSearch) kittenSearch.value = "";
+      if (kittenGender) kittenGender.value = "All";
+      if (kittenColor) kittenColor.value = "All";
+      if (kittenAvailability) kittenAvailability.value = "All";
+      renderInventory();
+    });
+  }
+
+  refreshDashboard();
+  renderInventory();
 
   const phoneDigits = "9046382581";
   const phoneIntl = "1" + phoneDigits;
@@ -239,10 +453,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const hideLoader = () => {
+    if (!loader) return;
+    loader.classList.add("hidden");
+    window.setTimeout(() => loader.remove(), 250);
+  };
+
   if (loader) {
-    window.addEventListener("load", () => {
-      loader.classList.add("hidden");
-      window.setTimeout(() => loader.remove(), 250);
-    });
+    hideLoader();
+    window.addEventListener("load", hideLoader, { once: true });
   }
 });
