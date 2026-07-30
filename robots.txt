@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 User-agent: *
 Allow: /
 Sitemap: https://pawfectbabies.com/sitemap.xml
+=======
+User-agent: *
+Allow: /
+Sitemap: https://pawfectbabies.com/sitemap.xml
+>>>>>>> f03348b126a4a955470aff339cf6bfb83b9c960c
