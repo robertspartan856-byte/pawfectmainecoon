@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const trackPageView = () => {
     try {
-      const analytics = JSON.parse(localStorage.getItem(analyticsStorageKey) || "{"visits":[]}");
+      const analytics = JSON.parse(localStorage.getItem(analyticsStorageKey) || '{"visits":[]}');
       analytics.visits = analytics.visits || [];
       analytics.visits.push({
         page: window.location.pathname,

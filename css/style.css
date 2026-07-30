@@ -247,6 +247,52 @@ img {
   box-shadow: var(--shadow);
 }
 
+.card-soft {
+  margin-top: 1.2rem;
+}
+
+.trait-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.trait-list li {
+  padding: 0.8rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+}
+
+.faq-item {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.faq-item h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cta-card {
+  text-align: center;
+  margin-top: 1.2rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
