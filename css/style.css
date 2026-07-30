@@ -920,6 +920,241 @@ img {
   font-size: 0.85rem;
 }
 
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+}
+
+.product-card img {
+  width: 100%;
+  min-height: 140px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(242,200,107,0.18), rgba(255,255,255,0.04));
+}
+
+.product-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.product-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.product-meta .price {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.product-rating {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.product-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.product-gallery {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.product-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.product-gallery-thumbs img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.product-section {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.product-section h5 {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+}
+
+.product-section ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.related-card {
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.related-card span {
+  display: block;
+  color: var(--accent);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+.shop-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.category-pill {
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.category-pill:hover,
+.category-pill.is-active {
+  border-color: rgba(242,200,107,0.36);
+  background: rgba(242,200,107,0.14);
+  color: var(--accent);
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 0.7fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.cart-summary {
+  position: sticky;
+  top: 100px;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.cart-summary h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.cart-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+}
+
+.cart-item strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.cart-item small {
+  color: var(--muted);
+}
+
+.cart-item-actions {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: end;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quantity-controls button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(242,200,107,0.16);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.cart-remove {
+  border: 0;
+  background: transparent;
+  color: #ff9a9a;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cart-footer {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.cart-empty {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

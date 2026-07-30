@@ -116,43 +116,135 @@ document.addEventListener("DOMContentLoaded", () => {
   const products = [
     {
       id: 1,
-      name: "Luxury Litter Box",
-      category: "home",
-      price: 64,
-      rating: "4.9",
-      emoji: "🧺",
-      description: "A sleek, easy-clean starter litter setup for a calm first week home.",
-      features: ["Low-odor design", "Easy-to-scoop tray", "Fits small apartments and nurseries"]
-    },
-    {
-      id: 2,
-      name: "Whisker Wellness Kit",
-      category: "feeding",
-      price: 48,
-      rating: "4.8",
-      emoji: "🥣",
-      description: "A starter feeding set with bowls, grooming essentials, and gentle care notes.",
-      features: ["Stainless bowls", "Soft grooming brush", "Care checklist included"]
-    },
-    {
-      id: 3,
       name: "Cloud Cat Bed",
-      category: "home",
+      category: "beds",
       price: 72,
       rating: "4.9",
       emoji: "🛏️",
+      image: "images/kittens/kitten1.jpg",
       description: "A plush, supportive bed designed for cozy naps and safe settling in.",
       features: ["Machine-washable", "Supportive cushion", "Warm neutral finish"]
     },
     {
-      id: 4,
+      id: 2,
+      name: "Velvet Blanket Set",
+      category: "beds",
+      price: 44,
+      rating: "4.8",
+      emoji: "🧵",
+      image: "images/kittens/kitten2.jpg",
+      description: "Soft, breathable blankets that make a new home feel calm and secure.",
+      features: ["Premium fabric", "Easy-care wash", "Neutral tones"]
+    },
+    {
+      id: 3,
       name: "Play Tunnel Set",
-      category: "play",
+      category: "toys",
       price: 36,
       rating: "4.7",
       emoji: "🪁",
+      image: "images/kittens/kitten3.jpg",
       description: "Encourages gentle exercise, confidence building, and happy exploration.",
       features: ["Soft tunnel", "Interactive teaser", "Great for shy kittens"]
+    },
+    {
+      id: 4,
+      name: "Wander Wand Kit",
+      category: "toys",
+      price: 28,
+      rating: "4.6",
+      emoji: "🪶",
+      image: "images/kittens/kitten4.jpg",
+      description: "A playful teaser set for interactive bonding and daily enrichment.",
+      features: ["Feather wand", "Catnip teaser", "Indoor-friendly"]
+    },
+    {
+      id: 5,
+      name: "Stainless Bowls Duo",
+      category: "bowls",
+      price: 34,
+      rating: "4.8",
+      emoji: "🥣",
+      image: "images/kittens/kitten5.jpg",
+      description: "A polished feeding duo for comfort, easy cleaning, and everyday use.",
+      features: ["Stainless steel", "Non-slip base", "Perfect for wet and dry food"]
+    },
+    {
+      id: 6,
+      name: "Litter Luxe Set",
+      category: "litter",
+      price: 58,
+      rating: "4.9",
+      emoji: "🧺",
+      image: "images/gallery/gallery1.jpg",
+      description: "A sleek, easy-clean starter litter setup for a calm first week home.",
+      features: ["Low-odor design", "Easy-to-scoop tray", "Fits small apartments and nurseries"]
+    },
+    {
+      id: 7,
+      name: "Silk Grooming Kit",
+      category: "grooming",
+      price: 32,
+      rating: "4.7",
+      emoji: "🪮",
+      image: "images/gallery/gallery2.jpg",
+      description: "Gentle grooming tools for coats, paws, and daily comfort.",
+      features: ["Soft brush", "Paw comb", "Travel pouch included"]
+    },
+    {
+      id: 8,
+      name: "Carry-On Carrier Deluxe",
+      category: "travel",
+      price: 86,
+      rating: "4.9",
+      emoji: "👜",
+      image: "images/gallery/gallery3.jpg",
+      description: "A secure, breathable carrier for vet visits and safe travel.",
+      features: ["Ventilated panels", "Soft interior", "Easy-carry handle"]
+    },
+    {
+      id: 9,
+      name: "Velvet Collar Set",
+      category: "collars",
+      price: 24,
+      rating: "4.6",
+      emoji: "🎀",
+      image: "images/gallery/gallery4.jpg",
+      description: "A refined collar set with a matching charm and adjustable fit.",
+      features: ["Adjustable buckle", "Brushed finish", "Personalized charm option"]
+    },
+    {
+      id: 10,
+      name: "Climb & Lounge Tree",
+      category: "furniture",
+      price: 128,
+      rating: "4.9",
+      emoji: "🏡",
+      image: "images/gallery/gallery5.jpg",
+      description: "A sturdy perch and lounge tower that supports play and relaxation.",
+      features: ["Sturdy base", "Multiple resting spots", "Premium upholstery"]
+    },
+    {
+      id: 11,
+      name: "Wellness Calm Drops",
+      category: "health",
+      price: 26,
+      rating: "4.8",
+      emoji: "💊",
+      image: "images/gallery/gallery6.jpg",
+      description: "A gentle wellness support blend perfect for settling into a new routine.",
+      features: ["Vet-friendly formula", "Easy daily use", "Calming support"]
+    },
+    {
+      id: 12,
+      name: "Starter Home Kit",
+      category: "starter",
+      price: 96,
+      rating: "5.0",
+      emoji: "🎁",
+      image: "images/hero/hero.jpg",
+      description: "A curated collection of must-have essentials for the first week home.",
+      features: ["Bed and blanket", "Bowls and toys", "Litter and grooming basics"]
     }
   ];
 
@@ -169,27 +261,36 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeCategory = "all";
   let cart = [];
 
+  const updateCheckoutState = () => {
+    if (!checkoutBtn) return;
+    checkoutBtn.disabled = !cart.length;
+    checkoutBtn.textContent = cart.length ? "Proceed to Checkout" : "Reserve a Kitten";
+  };
+
   const renderProducts = () => {
     if (!productGrid) return;
     const visibleProducts = activeCategory === "all"
       ? products
       : products.filter((product) => product.category === activeCategory);
 
-    productGrid.innerHTML = visibleProducts.map((product) => `
-      <article class="product-card">
-        <div class="product-image">${product.emoji}</div>
-        <div class="product-meta">
-          <h3>${product.name}</h3>
-          <span class="price">$${product.price}</span>
-        </div>
-        <div class="product-rating">★ ${product.rating}</div>
-        <p>${product.description}</p>
-        <div class="product-actions">
-          <button class="btn btn-outline" type="button" data-action="details" data-product-id="${product.id}">View Details</button>
-          <button class="btn btn-gold" type="button" data-action="add" data-product-id="${product.id}">Add to Cart</button>
-        </div>
-      </article>
-    `).join("");
+    productGrid.innerHTML = visibleProducts.length
+      ? visibleProducts.map((product) => `
+        <article class="product-card">
+          <img class="product-image" src="${product.image || "images/logo.png"}" alt="${product.name}" loading="lazy">
+          <div class="product-meta">
+            <h3>${product.name}</h3>
+            <span class="price">$${product.price}</span>
+          </div>
+          <div class="product-rating">★ ${product.rating}</div>
+          <p>${product.description}</p>
+          <div class="product-actions">
+            <button class="btn btn-outline" type="button" data-action="details" data-product-id="${product.id}">View Details</button>
+            <button class="btn btn-outline" type="button" data-action="buy" data-product-id="${product.id}">Buy Now</button>
+            <button class="btn btn-gold" type="button" data-action="add" data-product-id="${product.id}">Add to Cart</button>
+          </div>
+        </article>
+      `).join("")
+      : '<div class="cart-empty">No items in this category yet.</div>';
   };
 
   const renderCart = () => {
@@ -198,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cart.length) {
       cartList.innerHTML = '<div class="cart-empty">Your starter cart is empty.</div>';
       if (cartTotal) cartTotal.textContent = "$0.00";
+      updateCheckoutState();
       return;
     }
 
@@ -207,37 +309,85 @@ document.addEventListener("DOMContentLoaded", () => {
           <strong>${item.name}</strong>
           <small>$${item.price} each</small>
         </div>
-        <div class="quantity-controls">
-          <button type="button" data-action="decrease" data-product-id="${item.id}">−</button>
-          <span>${item.quantity}</span>
-          <button type="button" data-action="increase" data-product-id="${item.id}">+</button>
+        <div class="cart-item-actions">
+          <div class="quantity-controls">
+            <button type="button" data-action="decrease" data-product-id="${item.id}">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-action="increase" data-product-id="${item.id}">+</button>
+          </div>
+          <button class="cart-remove" type="button" data-action="remove" data-product-id="${item.id}">Remove</button>
         </div>
       </div>
     `).join("");
 
     const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     if (cartTotal) cartTotal.textContent = `$${subtotal.toFixed(2)}`;
+    updateCheckoutState();
   };
 
   const openModal = (productId) => {
     const product = products.find((item) => item.id === Number(productId));
     if (!product || !productModal || !modalContent || !modalTitle) return;
 
+    const relatedProducts = products.filter((item) => item.id !== product.id).slice(0, 3);
+
     modalTitle.textContent = product.name;
     modalContent.innerHTML = `
       <div class="details-panel">
-        <div class="product-image">${product.emoji}</div>
-        <h4>${product.name}</h4>
-        <p>${product.description}</p>
-        <p class="price">$${product.price}</p>
+        <div class="product-gallery">
+          <img class="product-image" src="${product.image || "images/logo.png"}" alt="${product.name}">
+          <div class="product-gallery-thumbs">
+            <img src="${product.image || "images/logo.png"}" alt="${product.name} preview">
+            <img src="${product.image || "images/logo.png"}" alt="${product.name} preview 2">
+            <img src="${product.image || "images/logo.png"}" alt="${product.name} preview 3">
+          </div>
+        </div>
       </div>
       <div class="details-panel">
-        <h4>Included with this starter item</h4>
-        <ul>
-          ${product.features.map((feature) => `<li>${feature}</li>`).join("")}
-        </ul>
+        <p class="eyebrow">Premium Starter Essential</p>
+        <h4>${product.name}</h4>
+        <p class="price">$${product.price}</p>
+        <p>${product.description}</p>
         <div class="product-actions">
+          <button class="btn btn-outline" type="button" data-action="buy" data-product-id="${product.id}">Buy Now</button>
           <button class="btn btn-gold" type="button" data-action="add" data-product-id="${product.id}">Add to Cart</button>
+        </div>
+        <div class="product-section">
+          <h5>Description</h5>
+          <p>${product.description}</p>
+        </div>
+        <div class="product-section">
+          <h5>Features</h5>
+          <ul>
+            ${product.features.map((feature) => `<li>${feature}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="product-section">
+          <h5>Specifications</h5>
+          <ul>
+            <li>Material: Premium quality fabric</li>
+            <li>Care: Easy-clean and durable</li>
+            <li>Designed for: New kitten homes</li>
+          </ul>
+        </div>
+        <div class="product-section">
+          <h5>Shipping</h5>
+          <p>Free shipping on orders over $75. Delivery in 3–5 business days.</p>
+        </div>
+        <div class="product-section">
+          <h5>Customer Reviews</h5>
+          <p>“Beautiful quality and perfect for our new kitten.” ★★★★★</p>
+        </div>
+        <div class="product-section">
+          <h5>Related Products</h5>
+          <div class="related-grid">
+            ${relatedProducts.map((item) => `
+              <div class="related-card">
+                <strong>${item.name}</strong>
+                <span>$${item.price}</span>
+              </div>
+            `).join("")}
+          </div>
         </div>
       </div>
     `;
@@ -279,6 +429,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const action = button.getAttribute("data-action");
       const productId = button.getAttribute("data-product-id");
       if (action === "add") addToCart(productId);
+      if (action === "buy") {
+        addToCart(productId);
+        window.location.href = "application.html";
+      }
       if (action === "details") openModal(productId);
     });
   }
@@ -299,6 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const productId = button.getAttribute("data-product-id");
       if (action === "increase") adjustCart(productId, 1);
       if (action === "decrease") adjustCart(productId, -1);
+      if (action === "remove") adjustCart(productId, -999);
     });
   }
 
@@ -324,6 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       window.location.href = "application.html";
     });
+    updateCheckoutState();
   }
 
   const revealItems = document.querySelectorAll(".reveal");
