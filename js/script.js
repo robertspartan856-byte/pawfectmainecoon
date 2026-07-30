@@ -40,6 +40,40 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
   }
 
+  const headerInner = document.querySelector(".site-header .header-inner");
+  if (headerInner && !headerInner.querySelector(".site-nav")) {
+    const links = [
+      { href: "index.html", label: "Home" },
+      { href: "available-kittens.html", label: "Available" },
+      { href: "queens.html", label: "Queens" },
+      { href: "kings.html", label: "Kings" },
+      { href: "about.html", label: "About" },
+      { href: "adoption.html", label: "Adoption" },
+      { href: "pricing.html", label: "Pricing" },
+      { href: "contact.html", label: "Contact" }
+    ];
+
+    const nav = document.createElement("nav");
+    nav.className = "site-nav";
+    nav.setAttribute("aria-label", "Primary navigation");
+
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    links.forEach((link) => {
+      const anchor = document.createElement("a");
+      anchor.href = link.href;
+      anchor.textContent = link.label;
+      if (currentPage === link.href) anchor.classList.add("active");
+      nav.appendChild(anchor);
+    });
+
+    const menuButton = headerInner.querySelector(".menu-btn");
+    if (menuButton) {
+      headerInner.insertBefore(nav, menuButton);
+    } else {
+      headerInner.appendChild(nav);
+    }
+  }
+
   document.querySelectorAll("img").forEach((img) => {
     if (!img.getAttribute("loading")) img.setAttribute("loading", "lazy");
     if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
