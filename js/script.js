@@ -40,16 +40,17 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
   }
 
+  const menuOverlay = document.getElementById("menuOverlay");
   const headerInner = document.querySelector(".site-header .header-inner");
-  if (headerInner && !headerInner.querySelector(".site-nav")) {
+  if (menuOverlay && headerInner && !headerInner.querySelector(".site-nav")) {
     const links = [
       { href: "https://pawfectmainecoon.vercel.app/index.html", label: "Home" },
-      { href: "https://pawfectmainecoon.vercel.app/available-kittens.html", label: "Available" },
+      { href: "https://pawfectmainecoon.vercel.app/available-kittens.html", label: "Available Kittens" },
       { href: "https://pawfectmainecoon.vercel.app/kings.html", label: "Kings" },
       { href: "https://pawfectmainecoon.vercel.app/queens.html", label: "Queens" },
-      { href: "https://pawfectmainecoon.vercel.app/about.html", label: "About" },
+      { href: "https://pawfectmainecoon.vercel.app/about.html", label: "About Us" },
       { href: "https://pawfectmainecoon.vercel.app/gallery.html", label: "Gallery" },
-      { href: "https://pawfectmainecoon.vercel.app/adoption.html", label: "Adoption" },
+      { href: "https://pawfectmainecoon.vercel.app/adoption.html", label: "Adoption Process" },
       { href: "https://pawfectmainecoon.vercel.app/pricing.html", label: "Pricing" },
       { href: "https://pawfectmainecoon.vercel.app/application.html", label: "Application" },
       { href: "https://pawfectmainecoon.vercel.app/care-guide.html", label: "Care Guide" },
@@ -64,25 +65,14 @@ document.addEventListener("DOMContentLoaded", () => {
       { href: "https://pawfectmainecoon.vercel.app/contact.html", label: "Contact" }
     ];
 
-    const nav = document.createElement("nav");
-    nav.className = "site-nav";
-    nav.setAttribute("aria-label", "Primary navigation");
-
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
-    links.forEach((link) => {
-      const anchor = document.createElement("a");
-      anchor.href = link.href;
-      anchor.textContent = link.label;
-      const linkPath = new URL(link.href).pathname.split("/").pop() || "index.html";
-      if (currentPage === linkPath) anchor.classList.add("active");
-      nav.appendChild(anchor);
-    });
-
-    const menuButton = headerInner.querySelector(".menu-btn");
-    if (menuButton) {
-      headerInner.insertBefore(nav, menuButton);
-    } else {
-      headerInner.appendChild(nav);
+    const nav = menuOverlay.querySelector(".menu-list");
+    if (nav) {
+      links.forEach((link) => {
+        const anchor = document.createElement("a");
+        anchor.href = link.href;
+        anchor.textContent = link.label;
+        nav.appendChild(anchor);
+      });
     }
   }
 
