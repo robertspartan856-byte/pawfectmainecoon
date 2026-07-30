@@ -43,14 +43,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const headerInner = document.querySelector(".site-header .header-inner");
   if (headerInner && !headerInner.querySelector(".site-nav")) {
     const links = [
-      { href: "index.html", label: "Home" },
-      { href: "available-kittens.html", label: "Available" },
-      { href: "queens.html", label: "Queens" },
-      { href: "kings.html", label: "Kings" },
-      { href: "about.html", label: "About" },
-      { href: "adoption.html", label: "Adoption" },
-      { href: "pricing.html", label: "Pricing" },
-      { href: "contact.html", label: "Contact" }
+      { href: "https://pawfectmainecoon.vercel.app/index.html", label: "Home" },
+      { href: "https://pawfectmainecoon.vercel.app/available-kittens.html", label: "Available" },
+      { href: "https://pawfectmainecoon.vercel.app/kings.html", label: "Kings" },
+      { href: "https://pawfectmainecoon.vercel.app/queens.html", label: "Queens" },
+      { href: "https://pawfectmainecoon.vercel.app/about.html", label: "About" },
+      { href: "https://pawfectmainecoon.vercel.app/gallery.html", label: "Gallery" },
+      { href: "https://pawfectmainecoon.vercel.app/adoption.html", label: "Adoption" },
+      { href: "https://pawfectmainecoon.vercel.app/pricing.html", label: "Pricing" },
+      { href: "https://pawfectmainecoon.vercel.app/application.html", label: "Application" },
+      { href: "https://pawfectmainecoon.vercel.app/care-guide.html", label: "Care Guide" },
+      { href: "https://pawfectmainecoon.vercel.app/flight-nanny.html", label: "Flight Nanny" },
+      { href: "https://pawfectmainecoon.vercel.app/information.html", label: "Information" },
+      { href: "https://pawfectmainecoon.vercel.app/insurance.html", label: "Insurance" },
+      { href: "https://pawfectmainecoon.vercel.app/microchip.html", label: "Microchip" },
+      { href: "https://pawfectmainecoon.vercel.app/our-mco.html", label: "Our MCO" },
+      { href: "https://pawfectmainecoon.vercel.app/our-merch.html", label: "Our Merch" },
+      { href: "https://pawfectmainecoon.vercel.app/pet-portal.html", label: "Pet Portal" },
+      { href: "https://pawfectmainecoon.vercel.app/resources.html", label: "Resources" },
+      { href: "https://pawfectmainecoon.vercel.app/contact.html", label: "Contact" }
     ];
 
     const nav = document.createElement("nav");
@@ -62,7 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const anchor = document.createElement("a");
       anchor.href = link.href;
       anchor.textContent = link.label;
-      if (currentPage === link.href) anchor.classList.add("active");
+      const linkPath = new URL(link.href).pathname.split("/").pop() || "index.html";
+      if (currentPage === linkPath) anchor.classList.add("active");
       nav.appendChild(anchor);
     });
 
