@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Product Details | Pawfect Babies Maine Coons</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<div class="page-loader"><span class="spinner"></span></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Pawfect Babies logo">
+      <div>
+        <div class="brand-text-title">Pawfect Babies Maine Coons</div>
+        <div class="brand-text-sub">Luxury European Maine Coon Cattery</div>
+      </div>
+    </a>
+    <div class="shop-header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">👜 <span id="cartCount">0</span></a>
+      <button class="menu-btn" id="menuOpen" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="menu-close" id="menuClose" aria-label="Close menu" type="button">×</button>
+  <nav class="menu-list" aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-footer">
+    <div>Phone: 904-638-2581</div>
+    <div>Email: <a href="mailto:pawfectbabies0@gmail.com">pawfectbabies0@gmail.com</a></div>
+  </div>
+</div>
+
+<main class="shop-page">
+  <section class="section">
+    <div class="container">
+      <a href="shop.html" class="pill-link">← Back to shop</a>
+      <div class="product-detail-card reveal" id="productDetailCard">
+        <div class="product-gallery-column">
+          <div class="product-main-image">
+            <img id="productImage" src="" alt="Product image">
+          </div>
+          <div class="product-thumbnails" id="productThumbnails"></div>
+        </div>
+
+        <div class="product-detail-content">
+          <div class="product-topline">
+            <p class="eyebrow" id="productBadge">Featured item</p>
+            <button class="wishlist-btn" type="button" id="wishlistButton" aria-label="Save to wishlist">♡</button>
+          </div>
+          <h1 id="productTitle">Product title</h1>
+          <div class="price-row">
+            <span class="price-tag" id="productPrice">$0</span>
+            <span class="rating-pill" id="productRating">★ 0.0</span>
+            <span class="pill" id="productStock">In stock</span>
+          </div>
+          <p id="productDescription"></p>
+
+          <div class="purchase-controls">
+            <label class="qty-label" for="quantitySelect">Quantity</label>
+            <div class="quantity-selector">
+              <button class="qty-btn" type="button" data-qty="decrease">−</button>
+              <input id="quantitySelect" type="number" min="1" value="1">
+              <button class="qty-btn" type="button" data-qty="increase">+</button>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn btn-gold" id="addToCartDetail" type="button">Add to Cart</button>
+            <button class="btn btn-outline" id="buyNowButton" type="button">Buy Now</button>
+          </div>
+
+          <div class="trust-badges detail-trust">
+            <span>✓ Premium quality</span>
+            <span>✓ Fast shipping</span>
+            <span>✓ Easy returns</span>
+          </div>
+
+          <div class="product-meta-grid">
+            <div>
+              <strong>Category</strong>
+              <p id="productCategory">Luxury essential</p>
+            </div>
+            <div>
+              <strong>Care</strong>
+              <p id="productCare">Easy care</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="product-info-grid">
+        <div class="info-card">
+          <h3>Description</h3>
+          <p id="longDescription"></p>
+        </div>
+        <div class="info-card">
+          <h3>Specifications</h3>
+          <ul class="feature-list" id="productFeatures"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="product-info-grid">
+        <div class="info-card">
+          <h3>Shipping &amp; Returns</h3>
+          <p>Complimentary delivery on luxury essentials over $75. Returns available within 14 days for unused items in original packaging.</p>
+        </div>
+        <div class="info-card">
+          <h3>Customer Reviews</h3>
+          <p>“Elegant, soft, and beautifully made.” — A happy Pawfect Babies family</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">Related products</h2>
+          <p class="section-subtitle">Pair this item with other carefully curated essentials.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="relatedProducts"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="brand footer-brand-block">
+        <img src="images/logo.png" alt="Pawfect Babies logo">
+        <div>
+          <div class="brand-text-title">Pawfect Babies Maine Coons</div>
+          <div class="brand-text-sub">Luxury European Maine Coon Cattery</div>
+        </div>
+      </div>
+      <p class="footer-copy">Premium essentials and companion comforts curated for elegant homes and cherished feline family members.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

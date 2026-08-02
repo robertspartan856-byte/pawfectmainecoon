@@ -58,35 +58,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const headerInner = document.querySelector(".site-header .header-inner");
   if (menuOverlay && headerInner && !headerInner.querySelector(".site-nav")) {
-    const links = [
-      { href: "https://pawfectmainecoon.vercel.app/index.html", label: "Home" },
-      { href: "https://pawfectmainecoon.vercel.app/available-kittens.html", label: "Available Kittens" },
-      { href: "https://pawfectmainecoon.vercel.app/kings.html", label: "Kings" },
-      { href: "https://pawfectmainecoon.vercel.app/queens.html", label: "Queens" },
-      { href: "https://pawfectmainecoon.vercel.app/about.html", label: "About Us" },
-      { href: "https://pawfectmainecoon.vercel.app/gallery.html", label: "Gallery" },
-      { href: "https://pawfectmainecoon.vercel.app/adoption.html", label: "Adoption Process" },
-      { href: "https://pawfectmainecoon.vercel.app/pricing.html", label: "Pricing" },
-      { href: "https://pawfectmainecoon.vercel.app/application.html", label: "Application" },
-      { href: "https://pawfectmainecoon.vercel.app/care-guide.html", label: "Care Guide" },
-      { href: "https://pawfectmainecoon.vercel.app/flight-nanny.html", label: "Flight Nanny" },
-      { href: "https://pawfectmainecoon.vercel.app/information.html", label: "Information" },
-      { href: "https://pawfectmainecoon.vercel.app/insurance.html", label: "Insurance" },
-      { href: "https://pawfectmainecoon.vercel.app/microchip.html", label: "Microchip" },
-      { href: "https://pawfectmainecoon.vercel.app/our-mco.html", label: "Our MCO" },
-      { href: "https://pawfectmainecoon.vercel.app/our-merch.html", label: "Our Merch" },
-      { href: "https://pawfectmainecoon.vercel.app/pet-portal.html", label: "Pet Portal" },
-      { href: "https://pawfectmainecoon.vercel.app/resources.html", label: "Resources" },
-      { href: "https://pawfectmainecoon.vercel.app/contact.html", label: "Contact" }
+    const navGroups = [
+      { label: "Home", href: "index.html" },
+      {
+        label: "Kittens",
+        children: [
+          { label: "Available Kittens", href: "available-kittens.html" },
+          { label: "Kings", href: "kings.html" },
+          { label: "Queens", href: "queens.html" }
+        ]
+      },
+      {
+        label: "Adoption",
+        children: [
+          { label: "Adoption Process", href: "adoption.html" },
+          { label: "Pricing", href: "pricing.html" },
+          { label: "Application", href: "application.html" },
+          { label: "Flight Nanny", href: "flight-nanny.html" }
+        ]
+      },
+      {
+        label: "Care",
+        children: [
+          { label: "Care Guide", href: "care-guide.html" },
+          { label: "Insurance", href: "insurance.html" },
+          { label: "Microchip", href: "microchip.html" },
+          { label: "Resources", href: "resources.html" }
+        ]
+      },
+      { label: "Shop", href: "shop.html" },
+      { label: "About", href: "about.html" },
+      { label: "Contact", href: "contact.html" }
     ];
 
     const nav = menuOverlay.querySelector(".menu-list");
     if (nav) {
-      links.forEach((link) => {
-        const anchor = document.createElement("a");
-        anchor.href = link.href;
-        anchor.textContent = link.label;
-        nav.appendChild(anchor);
+      nav.innerHTML = "";
+      const currentPath = window.location.pathname.split("/").pop() || "index.html";
+
+      navGroups.forEach((group) => {
+        const groupEl = document.createElement("div");
+        groupEl.className = "nav-group";
+
+        if (group.children) {
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "nav-dropdown-toggle";
+          toggle.innerHTML = `<span>${group.label}</span><span class="chevron">▾</span>`;
+          toggle.addEventListener("click", () => {
+            const isOpen = groupEl.classList.contains("is-open");
+            document.querySelectorAll(".nav-group.is-open").forEach((item) => item.classList.remove("is-open"));
+            if (!isOpen) {
+              groupEl.classList.add("is-open");
+            }
+          });
+
+          const submenu = document.createElement("div");
+          submenu.className = "submenu";
+          group.children.forEach((child) => {
+            const anchor = document.createElement("a");
+            anchor.href = child.href;
+            anchor.textContent = child.label;
+            if (currentPath === child.href) anchor.classList.add("active");
+            submenu.appendChild(anchor);
+          });
+
+          groupEl.appendChild(toggle);
+          groupEl.appendChild(submenu);
+        } else {
+          const anchor = document.createElement("a");
+          anchor.href = group.href;
+          anchor.textContent = group.label;
+          if (currentPath === group.href) anchor.classList.add("active");
+          groupEl.appendChild(anchor);
+        }
+
+        nav.appendChild(groupEl);
       });
     }
   }

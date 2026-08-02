@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cart | Pawfect Babies Maine Coons</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<div class="page-loader"><span class="spinner"></span></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Pawfect Babies logo">
+      <div>
+        <div class="brand-text-title">Pawfect Babies Maine Coons</div>
+        <div class="brand-text-sub">Luxury European Maine Coon Cattery</div>
+      </div>
+    </a>
+    <div class="shop-header-actions">
+      <a href="cart.html" class="cart-link" aria-label="View cart">👜 <span id="cartCount">0</span></a>
+      <button class="menu-btn" id="menuOpen" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="menu-close" id="menuClose" aria-label="Close menu" type="button">×</button>
+  <nav class="menu-list" aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="cart.html" class="active">Cart</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-footer">
+    <div>Phone: 904-638-2581</div>
+    <div>Email: <a href="mailto:pawfectbabies0@gmail.com">pawfectbabies0@gmail.com</a></div>
+  </div>
+</div>
+
+<main class="shop-page">
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <h1 class="section-title">Your cart</h1>
+          <p class="section-subtitle">Everything you have selected for your home and companion.</p>
+        </div>
+        <a href="shop.html" class="pill-link">Continue shopping</a>
+      </div>
+      <div class="cart-layout reveal">
+        <div class="cart-items-list" id="cartItemsList"></div>
+        <aside class="checkout-card">
+          <h2>Order summary</h2>
+          <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="summary-line"><span>Shipping</span><span>Complimentary</span></div>
+          <div class="summary-line strong"><span>Total</span><span id="cartTotal">$0.00</span></div>
+          <a href="checkout.html" class="btn btn-gold full-width">Proceed to checkout</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/script.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
